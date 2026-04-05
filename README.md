@@ -5,8 +5,10 @@
 <h1 align="center">SwiftTube</h1>
 
 <p align="center">
-  <strong>The native iOS client for <a href="https://www.tubearchivist.com/">Tube Archivist</a></strong> — browse, watch, and manage your self-hosted video library from your iPhone.
+  <strong>The native iOS client for <a href="https://www.tubearchivist.com/">Tube Archivist</a></strong>
 </p>
+
+<p align="center">Browse, watch, and manage your self-hosted video library from your iPhone.</p>
 
 <p align="center">
   <a href="https://testflight.apple.com/join/NQ9N7KbA">
@@ -21,7 +23,7 @@
 > [!NOTE]
 > This repository is for bug reports and feature requests. Source code is not public.
 
-SwiftTube connects to your Tube Archivist instance and gives you a native iOS experience — browse channels, playlists, and videos, stream with full playback controls, and track your watch progress, all from your phone.
+SwiftTube connects to your Tube Archivist instance and gives you a native iOS experience: browse channels, playlists, and videos, stream with full playback controls, and track your watch progress, all from your phone.
 
 ## Features
 
