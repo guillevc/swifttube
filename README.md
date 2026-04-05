@@ -1,19 +1,27 @@
-# [SwiftTube](https://swifttube.guillevc.dev)
+<p align="center">
+  <img src="icon/app-icon-rounded.png" alt="SwiftTube" width="128">
+</p>
 
-**The native iOS client for [Tube Archivist](https://www.tubearchivist.com/)** — browse, watch, and manage your self-hosted video library from your iPhone.
+<h1 align="center">SwiftTube</h1>
+
+<p align="center">
+  <strong>The native iOS client for <a href="https://www.tubearchivist.com/">Tube Archivist</a></strong> — browse, watch, and manage your self-hosted video library from your iPhone.
+</p>
+
+<p align="center">
+  <a href="https://testflight.apple.com/join/NQ9N7KbA">
+    <img src="https://img.shields.io/badge/TestFlight-Download-6225D9?style=for-the-badge&logo=apple&logoColor=white" alt="Download on TestFlight">
+  </a>
+  &nbsp;
+  <a href="https://swifttube.guillevc.dev">
+    <img src="https://img.shields.io/badge/Website-swifttube.guillevc.dev-A348FF?style=for-the-badge" alt="Website">
+  </a>
+</p>
 
 > [!NOTE]
 > This repository is for bug reports and feature requests. Source code is not public.
 
-## About SwiftTube
-
-[SwiftTube](https://swifttube.guillevc.dev) connects to your Tube Archivist instance and gives you a native iOS experience — browse channels, playlists, and videos, stream with full playback controls, and track your watch progress, all from your phone.
-
-Own your content. Escape the algorithm.
-
-## Screenshots
-
-<!-- TODO: Add screenshots -->
+SwiftTube connects to your Tube Archivist instance and gives you a native iOS experience — browse channels, playlists, and videos, stream with full playback controls, and track your watch progress, all from your phone.
 
 ## Features
 
@@ -24,14 +32,6 @@ Own your content. Escape the algorithm.
 - Watch state tracking synced to Tube Archivist
 - System, light, or dark mode
 
-## Report a Bug
-
-[Open an issue](https://github.com/guillevc/swifttube/issues/new) and describe what happened, what you expected, and steps to reproduce.
-
-## Request a Feature
-
-[Open an issue](https://github.com/guillevc/swifttube/issues/new) with a description of the feature and why it would be useful.
-
 ## Getting Started
 
 1. **Set up your Tube Archivist server** — SwiftTube requires an existing [Tube Archivist](https://www.tubearchivist.com/) instance
@@ -40,13 +40,13 @@ Own your content. Escape the algorithm.
 
 ## Video Format Compatibility
 
-[SwiftTube](https://swifttube.guillevc.dev) uses iOS's native AVPlayer for playback. AVPlayer can't play every format YouTube offers, and yt-dlp (which Tube Archivist uses) defaults to formats iOS doesn't support — AV1/VP9 video + Opus audio in webm containers. You need to configure the download format in Tube Archivist for videos to play.
+SwiftTube uses iOS's native AVPlayer for playback. AVPlayer can't play every format YouTube offers, and yt-dlp (which Tube Archivist uses) defaults to formats iOS doesn't support — AV1/VP9 video + Opus audio in webm containers. You need to configure the download format in Tube Archivist for videos to play.
 
-| | Plays on iOS | Notes |
-|---|---|---|
-| **H.264 + AAC + mp4** | All iPhones | Recommended — universal compatibility |
-| **AV1 + AAC + mp4** | iPhone 15 Pro+ only | A17 Pro chip required (iOS 17+) |
-| **VP9 + Opus + webm** | No | yt-dlp default — won't play |
+|                       | Plays on iOS        | Notes                                 |
+| --------------------- | ------------------- | ------------------------------------- |
+| **H.264 + AAC + mp4** | All iPhones         | Recommended — universal compatibility |
+| **AV1 + AAC + mp4**   | iPhone 15 Pro+ only | A17 Pro chip required (iOS 17+)       |
+| **VP9 + Opus + webm** | No                  | yt-dlp default — won't play           |
 
 > [!IMPORTANT]
 > Tube Archivist does not transcode on the fly. Videos already downloaded in an incompatible format need to be re-downloaded after changing the setting.
@@ -64,6 +64,11 @@ bestvideo[height<=1080][vcodec*=av01]+bestaudio[acodec*=mp4a]/bestvideo[height<=
 ```
 
 Set these in Tube Archivist under **Settings > Downloads > Format**. Note that YouTube caps H.264 at 1080p, and not all videos offer AV1 streams.
+
+## Feedback
+
+- **Bug report** — [open an issue](https://github.com/guillevc/swifttube/issues/new) with what happened, what you expected, and steps to reproduce
+- **Feature request** — [open an issue](https://github.com/guillevc/swifttube/issues/new) with a description and why it would be useful
 
 ---
 
