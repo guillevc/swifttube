@@ -5,73 +5,72 @@
 <h1 align="center">SwiftTube</h1>
 
 <p align="center">
-  <strong>The native iOS client for <a href="https://www.tubearchivist.com/">Tube Archivist</a></strong>
+  <strong>The iOS YouTube app for your self-hosted library</strong>
 </p>
 
-<p align="center">Browse, watch, and manage your self-hosted video library from your iPhone.</p>
+<p align="center">Streams from your <a href="https://jellyfin.org/">Jellyfin</a> or <a href="https://www.tubearchivist.com/">Tube Archivist</a> server. Native iOS playback with Picture in Picture, lock screen controls, and background audio.</p>
 
 <p align="center">
-  <a href="https://testflight.apple.com/join/NQ9N7KbA">
-    <img src="https://img.shields.io/badge/TestFlight-Download-6225D9?style=for-the-badge&logo=apple&logoColor=white" alt="Download on TestFlight">
-  </a>
-  &nbsp;
   <a href="https://swifttube.guillevc.dev">
     <img src="https://img.shields.io/badge/Website-swifttube.guillevc.dev-A348FF?style=for-the-badge" alt="Website">
+  </a>
+  &nbsp;
+  <a href="https://testflight.apple.com/join/NQ9N7KbA">
+    <img src="https://img.shields.io/badge/TestFlight-Download-6225D9?style=for-the-badge&logo=apple&logoColor=white" alt="Download on TestFlight">
   </a>
 </p>
 
 > [!NOTE]
 > This repository is for bug reports and feature requests. Source code is not public.
 
-SwiftTube connects to your Tube Archivist instance and gives you a native iOS experience: browse channels, playlists, and videos, stream with full playback controls, and track your watch progress, all from your phone.
+Full features, setup, and backend details at **[swifttube.guillevc.dev](https://swifttube.guillevc.dev)**.
 
-## Features
+## Setup Guide
 
-- Native AVKit player with lock screen controls, Picture in Picture, background audio, and AirPlay
-- Auto-resume — picks up exactly where you left off
-- Persistent mini player — keeps playing while you browse
-- Home feed, channels, playlists, and full-text search
-- Watch state tracking synced to Tube Archivist
-- System, light, or dark mode
+### Jellyfin
 
-## Getting Started
+#### Video playback
 
-1. **Set up your Tube Archivist server** — SwiftTube requires an existing [Tube Archivist](https://www.tubearchivist.com/) instance
-2. **Configure video format** — the default download format won't play on iOS. See [Video Format Compatibility](#video-format-compatibility) below
-3. **Connect the app** — enter your server URL and API token in SwiftTube's onboarding screen
+Jellyfin transcodes VP9, AV1, and webm to HLS on the fly, so existing downloads play as-is. Setting a compatible format in your downloader switches Jellyfin to direct play (no transcode CPU), but it's optional.
 
-## Video Format Compatibility
+#### Metadata plugin
 
-SwiftTube uses iOS's native AVPlayer for playback. AVPlayer can't play every format YouTube offers, and yt-dlp (which Tube Archivist uses) defaults to formats iOS doesn't support — AV1/VP9 video + Opus audio in webm containers. You need to configure the download format in Tube Archivist for videos to play.
+Jellyfin doesn't understand YouTube content out of the box. Install [ankenyr's YouTube metadata plugin](https://github.com/ankenyr/jellyfin-youtube-metadata-plugin) to populate channel names, thumbnails, and upload dates. See its README for downloader-side requirements (`.info.json` sidecars, folder naming).
 
-|                       | Plays on iOS        | Notes                                 |
-| --------------------- | ------------------- | ------------------------------------- |
-| **H.264 + AAC + mp4** | All iPhones         | Recommended — universal compatibility |
-| **AV1 + AAC + mp4**   | iPhone 15 Pro+ only | A17 Pro chip required (iOS 17+)       |
-| **VP9 + Opus + webm** | No                  | yt-dlp default — won't play           |
+### Tube Archivist
 
-> [!IMPORTANT]
-> Tube Archivist does not transcode on the fly. Videos already downloaded in an incompatible format need to be re-downloaded after changing the setting.
+#### Video format
 
-**Recommended format (all devices)** — H.264 + AAC in mp4, works on every iPhone:
+Tube Archivist doesn't transcode, so the format on disk has to be one AVPlayer understands. yt-dlp's default output (VP9 or AV1 video with Opus audio in a webm container) is something AVPlayer can't open, so in practice **none** of yt-dlp's defaults play.
+
+Set the download format in **Settings > Downloads > Format** to H.264 + AAC in mp4:
 
 ```
-bestvideo[height<=1080][vcodec*=avc1]+bestaudio[acodec*=mp4a]/mp4
+bestvideo[vcodec*=avc1]+bestaudio[acodec*=mp4a]/mp4
 ```
 
-**AV1 format (iPhone 15 Pro+ only)** — ~30-40% smaller files, falls back to H.264 when AV1 isn't available:
+This plays on every iPhone and will play on Apple TV when that ships. If you've already downloaded videos in an incompatible format, re-download them after changing this setting.
 
-```
-bestvideo[height<=1080][vcodec*=av01]+bestaudio[acodec*=mp4a]/bestvideo[height<=1080][vcodec*=avc1]+bestaudio[acodec*=mp4a]/mp4
-```
+> Limitation: YouTube caps H.264 at 1080p.
 
-Set these in Tube Archivist under **Settings > Downloads > Format**. Note that YouTube caps H.264 at 1080p, and not all videos offer AV1 streams.
+#### Connection
+
+Enter your Tube Archivist server URL and a static API token during onboarding. Channel stats (views, likes, subscribers) come from the Tube Archivist API.
+
+### Tube Archivist + Jellyfin
+
+To get Tube Archivist's metadata with Jellyfin's any-format playback, install the official [Tube Archivist Jellyfin plugin](https://github.com/tubearchivist/tubearchivist-jf-plugin) to sync your library into Jellyfin, then point SwiftTube at Jellyfin.
+
+## Roadmap
+
+- **Apple TV app.**
+- **iPad interface support.**
+- **SwiftTube Jellyfin plugin.** A SwiftTube-specific companion plugin for richer YouTube metadata, like view counts, likes, subscribers, playlists, etc.
 
 ## Feedback
 
-- **Bug report** — [open an issue](https://github.com/guillevc/swifttube/issues/new) with what happened, what you expected, and steps to reproduce
-- **Feature request** — [open an issue](https://github.com/guillevc/swifttube/issues/new) with a description and why it would be useful
+[Open an issue](https://github.com/guillevc/swifttube/issues/new) for bugs or feature requests. For bugs, include steps to reproduce and what you expected. For features, include the use case.
 
 ---
 
-**[SwiftTube](https://swifttube.guillevc.dev)** is an independent project, not affiliated with the official [Tube Archivist](https://www.tubearchivist.com/) project. Thanks to the Tube Archivist team for their work.
+**SwiftTube** is an independent project. Not affiliated with Jellyfin or Tube Archivist. Thanks to both teams for their work.
