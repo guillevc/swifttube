@@ -27,39 +27,53 @@ Full features, setup, and backend details at **[swifttube.guillevc.dev](https://
 
 ## Setup Guide
 
+SwiftTube supports three backend configurations. Pick one based on your existing stack and playback needs.
+
+| Setup | Playback | YouTube metadata |
+|---|---|---|
+| [Jellyfin](#jellyfin) | Direct play or transcoded (any codec) | Basic, via third-party plugin |
+| [Tube Archivist](#tube-archivist) | Direct play only (H.264 + AAC required) | Full, with channel stats |
+| [Tube Archivist + Jellyfin](#tube-archivist--jellyfin) | Direct play or transcoded (any codec) | Rich, via official TA Jellyfin plugin |
+
 ### Jellyfin
 
-#### Video playback
+#### Playback
 
-Jellyfin transcodes VP9, AV1, and webm to HLS on the fly, so existing downloads play as-is. Setting a compatible format in your downloader switches Jellyfin to direct play (no transcode CPU), but it's optional.
+Jellyfin transcodes VP9, AV1, and WebM sources to HLS on demand, so existing downloads play as-is. H.264 + AAC in MP4 direct-plays and skips the transcode.
 
-#### Metadata plugin
+#### Metadata
 
-Jellyfin doesn't understand YouTube content out of the box. Install [ankenyr's YouTube metadata plugin](https://github.com/ankenyr/jellyfin-youtube-metadata-plugin) to populate channel names, thumbnails, and upload dates. See its README for downloader-side requirements (`.info.json` sidecars, folder naming).
+Jellyfin's built-in providers do not parse YouTube sources. Install [ankenyr's YouTube metadata plugin](https://github.com/ankenyr/jellyfin-youtube-metadata-plugin) to extract channel names, thumbnails, and upload dates. It reads `.info.json` sidecars and requires a specific folder layout; see its README.
 
 ### Tube Archivist
 
-#### Video format
+#### Playback
 
-Tube Archivist doesn't transcode, so the format on disk has to be one AVPlayer understands. yt-dlp's default output (VP9 or AV1 video with Opus audio in a webm container) is something AVPlayer can't open, so in practice **none** of yt-dlp's defaults play.
+Tube Archivist does not transcode, so the on-disk container and codecs must be AVPlayer-compatible. yt-dlp's defaults (VP9 or AV1 + Opus in WebM) cannot be demuxed or decoded by AVPlayer and will not play.
 
-Set the download format in **Settings > Downloads > Format** to H.264 + AAC in mp4:
+Set **Settings > Downloads > Format** to H.264 + AAC in MP4:
 
 ```
 bestvideo[vcodec*=avc1]+bestaudio[acodec*=mp4a]/mp4
 ```
 
-This plays on every iPhone and will play on Apple TV when that ships. If you've already downloaded videos in an incompatible format, re-download them after changing this setting.
+This direct-plays on every supported iPhone and will direct-play on Apple TV once that target ships. Re-download existing videos to apply the new codecs.
 
 > Limitation: YouTube caps H.264 at 1080p.
 
-#### Connection
+#### Metadata
 
-Enter your Tube Archivist server URL and a static API token during onboarding. Channel stats (views, likes, subscribers) come from the Tube Archivist API.
+Built-in. SwiftTube reads channel, views, likes, and subscribers from the Tube Archivist REST API using a static token.
 
 ### Tube Archivist + Jellyfin
 
-To get Tube Archivist's metadata with Jellyfin's any-format playback, install the official [Tube Archivist Jellyfin plugin](https://github.com/tubearchivist/tubearchivist-jf-plugin) to sync your library into Jellyfin, then point SwiftTube at Jellyfin.
+#### Playback
+
+Served by Jellyfin, so any codec works and TA's download format constraints don't apply.
+
+#### Metadata
+
+Install the official [Tube Archivist Jellyfin plugin](https://github.com/tubearchivist/tubearchivist-jf-plugin) to sync Tube Archivist's YouTube metadata into Jellyfin items, then point SwiftTube at Jellyfin.
 
 ## Roadmap
 
