@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon/app-icon-rounded.png" alt="SwiftTube" width="128">
+  <img src="app-icon.png" alt="SwiftTube" width="128">
 </p>
 
 <h1 align="center">SwiftTube</h1>
