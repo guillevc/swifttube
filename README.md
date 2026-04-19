@@ -20,7 +20,8 @@
   </a>
 </p>
 
-> [!NOTE] This repository is for bug reports and feature requests. Source code is not public.
+> [!NOTE]
+> This repository is for bug reports and feature requests. Source code is not public.
 
 Full features, setup, and backend details at **[swifttube.guillevc.dev](https://swifttube.guillevc.dev)**.
 
