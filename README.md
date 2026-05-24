@@ -23,8 +23,6 @@
 > [!NOTE]
 > This repository is for bug reports and feature requests. Source code is not public.
 
-Full features, setup, and backend details at **[swifttube.guillevc.dev](https://swifttube.guillevc.dev)**.
-
 ## Setup Guide
 
 SwiftTube supports three backend configurations. Pick one based on your existing stack and playback needs.
