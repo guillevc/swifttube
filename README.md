@@ -11,12 +11,12 @@
 <p align="center">Streams from your <a href="https://jellyfin.org/">Jellyfin</a> or <a href="https://www.tubearchivist.com/">Tube Archivist</a> server. Native iOS playback with Picture in Picture, lock screen controls, and background audio.</p>
 
 <p align="center">
-  <a href="https://swifttube.guillevc.dev">
-    <img src="https://img.shields.io/badge/Website-swifttube.guillevc.dev-A348FF?style=for-the-badge" alt="Website">
-  </a>
-  &nbsp;
   <a href="https://testflight.apple.com/join/NQ9N7KbA">
     <img src="https://img.shields.io/badge/TestFlight-Download-6225D9?style=for-the-badge&logo=apple&logoColor=white" alt="Download on TestFlight">
+  </a>
+  &nbsp;
+  <a href="https://swifttube.guillevc.dev">
+    <img src="https://img.shields.io/badge/Website-swifttube.guillevc.dev-A348FF?style=for-the-badge" alt="Website">
   </a>
 </p>
 
