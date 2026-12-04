@@ -8,7 +8,7 @@
   <strong>The iOS YouTube app for your self-hosted library</strong>
 </p>
 
-<p align="center">Streams from your <a href="https://jellyfin.org/">Jellyfin</a> or <a href="https://www.tubearchivist.com/">Tube Archivist</a> server. Native iOS playback with Picture in Picture, lock screen controls, and background audio.</p>
+<p align="center">Stream from your <a href="https://jellyfin.org/">Jellyfin</a> or <a href="https://www.tubearchivist.com/">Tube Archivist</a> server with Picture in Picture, lock screen controls, and background audio.</p>
 
 <p align="center">
   <a href="https://testflight.apple.com/join/NQ9N7KbA">
@@ -18,67 +18,39 @@
   <a href="https://swifttube.guillevc.dev">
     <img src="https://img.shields.io/badge/Website-swifttube.guillevc.dev-A348FF?style=for-the-badge" alt="Website">
   </a>
+  &nbsp;
+  <a href="https://swifttube.guillevc.dev/changelog/">
+    <img src="https://img.shields.io/badge/dynamic/regex?url=https://swifttube.guillevc.dev/changelog/&amp;search=id%3D%22(v%5B0-9.%5D%2B)%22&amp;replace=%241&amp;label=Changelog&amp;style=for-the-badge&amp;color=6225D9" alt="Latest published SwiftTube version — read the changelog">
+  </a>
 </p>
 
 > [!NOTE]
 > This repository is for bug reports and feature requests. Source code is not public.
 
-## Setup Guide
+## Playback
 
-SwiftTube supports three backend configurations. Pick one based on your existing stack and playback needs.
+SwiftTube uses its built-in VLC player by default. It can play most video formats directly from your Jellyfin or Tube Archivist server without converting the files.
 
-| Setup                                                  | Playback                                | YouTube metadata                      |
-| ------------------------------------------------------ | --------------------------------------- | ------------------------------------- |
-| [Jellyfin](#jellyfin)                                  | Direct play or transcoded (any codec)   | Basic, via third-party plugin         |
-| [Tube Archivist](#tube-archivist)                      | Direct play only (H.264 + AAC required) | Full, with channel stats              |
-| [Tube Archivist + Jellyfin](#tube-archivist--jellyfin) | Direct play or transcoded (any codec)   | Rich, via official TA Jellyfin plugin |
+If you prefer the iOS player, turn on **Settings → Playback → Use native player**. Jellyfin can transcode videos the iOS player can’t play directly. Tube Archivist streams the original file, so it must already be in a format the iOS player supports.
 
-### Jellyfin
+## Metadata
 
-#### Playback
+SwiftTube displays metadata for channels, videos, and playlists. The details you see depend on which server you connect to.
 
-Jellyfin transcodes VP9, AV1, and WebM sources to HLS on demand, so existing downloads play as-is. H.264 + AAC in MP4
-direct-plays and skips the transcode.
+| Item | Metadata | Tube Archivist | Jellyfin + [ankenyr’s plugin][ankenyr] |
+| :--- | :--- | :---: | :---: |
+| **Channel** | Name and artwork | ✅ | ✅ |
+| | Subscriber count | ✅ | ❌ |
+| **Playlist** | Name and thumbnail | ✅ | ✅ |
+| | Channel name | ✅ | ❌ |
+| | Last refresh date | ✅ | ❌ |
+| | Item count in your library | ✅ | ✅ |
+| | Playlist total video count | ✅ | ❌ |
+| **Video** | Title, description, and thumbnail | ✅ | ✅ |
+| | Publish date and duration | ✅ | ✅ |
+| | Views and likes | ✅ | ❌ |
 
-#### Metadata
-
-Jellyfin's built-in providers do not parse YouTube sources. Install
-[ankenyr's YouTube metadata plugin](https://github.com/ankenyr/jellyfin-youtube-metadata-plugin) to extract channel
-names, thumbnails, and upload dates. It reads `.info.json` sidecars and requires a specific folder layout; see its
-README.
-
-### Tube Archivist
-
-#### Playback
-
-Tube Archivist does not transcode, so the on-disk container and codecs must be AVPlayer-compatible. yt-dlp's defaults
-(VP9 or AV1 + Opus in WebM) cannot be demuxed or decoded by AVPlayer and will not play.
-
-Set **Settings > Downloads > Format** to H.264 + AAC in MP4:
-
-```
-bestvideo[vcodec*=avc1]+bestaudio[acodec*=mp4a]/mp4
-```
-
-This direct-plays on every supported iPhone and will direct-play on Apple TV once that target ships. Re-download
-existing videos to apply the new codecs.
-
-> Limitation: YouTube caps H.264 at 1080p.
-
-#### Metadata
-
-Built-in. SwiftTube reads channel, views, likes, and subscribers from the Tube Archivist REST API using a static token.
-
-### Tube Archivist + Jellyfin
-
-#### Playback
-
-Served by Jellyfin, so any codec works and TA's download format constraints don't apply.
-
-#### Metadata
-
-Install the official [Tube Archivist Jellyfin plugin](https://github.com/tubearchivist/tubearchivist-jf-plugin) to sync
-Tube Archivist's YouTube metadata into Jellyfin items, then point SwiftTube at Jellyfin.
+[ankenyr]: https://github.com/ankenyr/jellyfin-youtube-metadata-plugin
 
 ## Roadmap
 
